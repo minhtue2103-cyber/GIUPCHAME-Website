@@ -12,13 +12,12 @@ import { getArticleFeaturePhoto } from '../../utils/media';
 import { getQuadrantConfig } from '../../utils/taxonomy';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-const PILLAR_SLUGS = [
-  'duong-lao-duoi-10-trieu-thang-lua-chon-thuc-te',
-  'kiet-suc-kep-cham-cha-me-mat-ngu',
-  'trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than',
-];
-
 export async function getStaticPaths() {
+  const PILLAR_SLUGS = [
+    'duong-lao-duoi-10-trieu-thang-lua-chon-thuc-te',
+    'kiet-suc-kep-cham-cha-me-mat-ngu',
+    'trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than',
+  ];
   const posts = await getCollection('blog');
   return posts.map((post) => {
     const others = posts.filter((p) => p.slug !== post.slug);
