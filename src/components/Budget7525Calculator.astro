@@ -1,0 +1,420 @@
+---
+interface Props {
+  defaultBudgetMillion?: number;
+}
+
+const { defaultBudgetMillion = 10 } = Astro.props;
+---
+
+<section id="cong-cu-75-25" class="budget-tool" aria-labelledby="budget-tool-heading">
+  <div class="budget-tool__header">
+    <span class="budget-tool__badge">
+      <i class="bi bi-calculator-fill" aria-hidden="true"></i> Công cụ tính nhanh Quy tắc 75/25 — Cố vấn Ông Minh
+    </span>
+    <h3 id="budget-tool-heading" class="budget-tool__title">
+      Chia ngân sách dưỡng lão an toàn: 75% chi phí cố định &amp; 25% quỹ dự phòng y tế
+    </h3>
+    <p class="budget-tool__subtitle">
+      Nhập mức ngân sách gia đình có thể chi mỗi tháng (lương hưu cha mẹ + phần con cái góp thêm) để tránh vỡ quỹ khi phát sinh bệnh cấp tính.
+    </p>
+  </div>
+
+  <div class="budget-tool__controls">
+    <label for="budget-million-input" class="budget-tool__label">
+      Tổng ngân sách dự kiến mỗi tháng (triệu VNĐ):
+    </label>
+    <div class="budget-tool__input-row">
+      <input
+        id="budget-million-input"
+        type="number"
+        min="3"
+        max="40"
+        step="0.5"
+        value={defaultBudgetMillion}
+        class="budget-tool__number"
+        aria-label="Ngân sách hàng tháng tính bằng triệu đồng"
+      />
+      <span class="budget-tool__unit">triệu VNĐ/tháng</span>
+      <div class="budget-tool__presets" role="group" aria-label="Chọn nhanh mức ngân sách">
+        <button type="button" class="budget-preset" data-budget="7">7 tr</button>
+        <button type="button" class="budget-preset is-active" data-budget="10">10 tr</button>
+        <button type="button" class="budget-preset" data-budget="12">12 tr</button>
+        <button type="button" class="budget-preset" data-budget="15">15 tr</button>
+      </div>
+    </div>
+    <input
+      id="budget-million-range"
+      type="range"
+      min="3"
+      max="30"
+      step="0.5"
+      value={defaultBudgetMillion}
+      class="budget-tool__range"
+      aria-label="Thanh trượt ngân sách hàng tháng"
+    />
+  </div>
+
+  <div class="budget-tool__results">
+    <div class="budget-card budget-card--fixed">
+      <span class="budget-card__kicker">75% Chi phí chăm sóc cố định tối đa</span>
+      <strong class="budget-card__amount" id="budget-fixed-amount">7.500.000 đ</strong>
+      <p class="budget-card__note">Mức trần nên chọn cho tiền phòng viện dưỡng lão hoặc gói điều dưỡng theo giờ.</p>
+    </div>
+
+    <div class="budget-card budget-card--reserve">
+      <span class="budget-card__kicker">25% Quỹ dự phòng y tế cấp tính</span>
+      <strong class="budget-card__amount" id="budget-reserve-amount">2.500.000 đ</strong>
+      <p class="budget-card__note">Giữ riêng để chi trả tã bỉm, thuốc ngoài BHYT, phục hồi chức năng hoặc nhập viện đột xuất.</p>
+    </div>
+  </div>
+
+  <div class="budget-tool__advice" id="budget-advice-box">
+    <i class="bi bi-compass-fill" aria-hidden="true"></i>
+    <p id="budget-advice-text">
+      Với mức trần cố định <strong>7.500.000 đ/tháng</strong>, gia đình phù hợp chọn <strong>thuê điều dưỡng đỡ đần việc nhỏ tại nhà 2–3h/ngày</strong> (4–7 triệu) hoặc <strong>gửi chăm sóc ban ngày</strong> (5–5,5 triệu) hoặc <strong>phòng tập thể bình dân</strong> (6–8 triệu).
+    </p>
+  </div>
+
+  <div class="budget-checklist">
+    <h4 class="budget-checklist__title">
+      <i class="bi bi-list-check" aria-hidden="true"></i> Checklist 4 khoản phụ phí ẩn cần hỏi rõ trước khi ký hợp đồng
+    </h4>
+    <p class="budget-checklist__hint">Đánh dấu các khoản cha mẹ có thể phát sinh để kiểm tra lại quỹ 25%:</p>
+    <ul class="budget-checklist__list">
+      <li>
+        <label class="budget-check-item">
+          <input type="checkbox" class="budget-hidden-fee" data-fee="1" />
+          <span><strong>1. Phụ phí hỗ trợ sinh hoạt (ăn, tắm, vệ sinh):</strong> thường cộng thêm 500.000 – 2.500.000 đ/tháng ngoài tiền phòng cơ bản.</span>
+        </label>
+      </li>
+      <li>
+        <label class="budget-check-item">
+          <input type="checkbox" class="budget-hidden-fee" data-fee="2" />
+          <span><strong>2. Vật tư tiêu hao hằng tháng:</strong> tã bỉm, gạc, băng vết thương, dung dịch sát khuẩn (khoảng 1.000.000 – 2.000.000 đ/tháng).</span>
+        </label>
+      </li>
+      <li>
+        <label class="budget-check-item">
+          <input type="checkbox" class="budget-hidden-fee" data-fee="3" />
+          <span><strong>3. Thủ thuật y tế phát sinh:</strong> tập vật lý trị liệu, ăn qua ống xông, hút đờm hoặc chăm sóc vết loét (1.000.000 – 2.500.000 đ/tháng).</span>
+        </label>
+      </li>
+      <li>
+        <label class="budget-check-item">
+          <input type="checkbox" class="budget-hidden-fee" data-fee="4" />
+          <span><strong>4. Thuốc đặc trị ngoài BHYT &amp; xe đưa đón tái khám:</strong> chi phí khám chuyên khoa đột xuất và xe cấp cứu.</span>
+        </label>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<style>
+  .budget-tool {
+    margin: 2rem 0;
+    padding: 1.5rem;
+    border-radius: var(--radius-2xl, 16px);
+    background: linear-gradient(180deg, var(--primary-50, #f4fbe8) 0%, #ffffff 100%);
+    border: 1px solid var(--primary-200, #c8eb8e);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .budget-tool__badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    padding: 0.3rem 0.75rem;
+    border-radius: 9999px;
+    background-color: var(--primary-100, #e5f6c8);
+    color: var(--primary-dark, #428442);
+    font-size: 0.85rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+  }
+
+  .budget-tool__title {
+    margin: 0 0 0.5rem;
+    font-size: 1.3rem;
+    line-height: 1.35;
+    color: var(--text-primary);
+  }
+
+  .budget-tool__subtitle {
+    margin: 0 0 1.25rem;
+    font-size: 0.98rem;
+    color: var(--text-secondary);
+  }
+
+  .budget-tool__controls {
+    background: #ffffff;
+    padding: 1rem 1.15rem;
+    border-radius: var(--radius-xl, 12px);
+    border: 1px solid var(--divider-color, #e4ece0);
+    margin-bottom: 1rem;
+  }
+
+  .budget-tool__label {
+    display: block;
+    font-weight: 600;
+    font-size: 0.95rem;
+    margin-bottom: 0.6rem;
+    color: var(--text-primary);
+  }
+
+  .budget-tool__input-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.75rem;
+  }
+
+  .budget-tool__number {
+    width: 96px;
+    padding: 0.45rem 0.65rem;
+    border-radius: 8px;
+    border: 1.5px solid var(--primary-dark, #428442);
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    font-family: var(--font-body);
+  }
+
+  .budget-tool__unit {
+    font-size: 0.92rem;
+    color: var(--text-secondary);
+    font-weight: 600;
+  }
+
+  .budget-tool__presets {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    margin-left: auto;
+  }
+
+  .budget-preset {
+    border: 1px solid var(--divider-color, #e4ece0);
+    background: var(--bg-main, #ffffff);
+    color: var(--text-primary);
+    padding: 0.35rem 0.7rem;
+    border-radius: 9999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+
+  .budget-preset.is-active,
+  .budget-preset:hover {
+    background: var(--primary-dark, #428442);
+    color: #ffffff;
+    border-color: var(--primary-dark, #428442);
+  }
+
+  .budget-tool__range {
+    width: 100%;
+    accent-color: var(--primary-dark, #428442);
+    cursor: pointer;
+  }
+
+  .budget-tool__results {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.85rem;
+    margin-bottom: 1rem;
+  }
+
+  .budget-card {
+    background: #ffffff;
+    border-radius: var(--radius-xl, 12px);
+    padding: 1rem;
+    border: 1px solid var(--divider-color, #e4ece0);
+  }
+
+  .budget-card--fixed {
+    border-left: 4px solid var(--primary-dark, #428442);
+  }
+
+  .budget-card--reserve {
+    border-left: 4px solid var(--secondary, #ff9046);
+  }
+
+  .budget-card__kicker {
+    display: block;
+    font-size: 0.84rem;
+    font-weight: 600;
+    color: var(--text-secondary);
+    margin-bottom: 0.25rem;
+  }
+
+  .budget-card__amount {
+    display: block;
+    font-size: 1.45rem;
+    font-family: var(--font-heading);
+    color: var(--text-primary);
+    margin-bottom: 0.3rem;
+  }
+
+  .budget-card__note {
+    margin: 0;
+    font-size: 0.86rem;
+    line-height: 1.45;
+    color: var(--text-muted);
+  }
+
+  .budget-tool__advice {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.65rem;
+    padding: 0.9rem 1rem;
+    border-radius: var(--radius-xl, 12px);
+    background-color: var(--secondary-light, #fff3eb);
+    border: 1px solid #ffd5b8;
+    margin-bottom: 1.25rem;
+    font-size: 0.94rem;
+    color: var(--text-primary);
+  }
+
+  .budget-tool__advice i {
+    color: var(--secondary-hover, #e6782e);
+    font-size: 1.15rem;
+    margin-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .budget-tool__advice p {
+    margin: 0;
+  }
+
+  .budget-checklist {
+    background: #ffffff;
+    border-radius: var(--radius-xl, 12px);
+    padding: 1.1rem 1.15rem;
+    border: 1px solid var(--divider-color, #e4ece0);
+  }
+
+  .budget-checklist__title {
+    margin: 0 0 0.3rem;
+    font-size: 1.05rem;
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+  }
+
+  .budget-checklist__hint {
+    margin: 0 0 0.75rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+  }
+
+  .budget-checklist__list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .budget-check-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.93rem;
+    line-height: 1.5;
+    cursor: pointer;
+    color: var(--text-primary);
+  }
+
+  .budget-check-item input {
+    margin-top: 4px;
+    width: 17px;
+    height: 17px;
+    accent-color: var(--primary-dark, #428442);
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 640px) {
+    .budget-tool {
+      padding: 1.1rem;
+    }
+
+    .budget-tool__results {
+      grid-template-columns: 1fr;
+    }
+
+    .budget-tool__presets {
+      margin-left: 0;
+    }
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const numInput = document.getElementById('budget-million-input');
+    const rangeInput = document.getElementById('budget-million-range');
+    const fixedEl = document.getElementById('budget-fixed-amount');
+    const reserveEl = document.getElementById('budget-reserve-amount');
+    const adviceEl = document.getElementById('budget-advice-text');
+    const presetBtns = document.querySelectorAll('.budget-preset[data-budget]');
+    const checkboxes = document.querySelectorAll('.budget-hidden-fee');
+
+    if (!numInput || !rangeInput || !fixedEl || !reserveEl || !adviceEl) return;
+
+    let trackTimer = null;
+    const formatVnd = (amount) => `${Math.round(amount).toLocaleString('vi-VN')} đ`;
+
+    function trackUsage(million) {
+      if (trackTimer) clearTimeout(trackTimer);
+      trackTimer = setTimeout(() => {
+        if (typeof window.gtag === 'function') {
+          const checkedCount = document.querySelectorAll('.budget-hidden-fee:checked').length;
+          window.gtag('event', 'use_budget_75_25', {
+            budget_million: million,
+            checked_hidden_fees: checkedCount,
+          });
+        }
+      }, 450);
+    }
+
+    function updateCalculation(rawVal, shouldTrack = false) {
+      const million = Math.min(40, Math.max(3, parseFloat(rawVal) || 10));
+      const totalVnd = million * 1_000_000;
+      const fixedVnd = totalVnd * 0.75;
+      const reserveVnd = totalVnd * 0.25;
+
+      fixedEl.textContent = formatVnd(fixedVnd);
+      reserveEl.textContent = formatVnd(reserveVnd);
+      numInput.value = String(million);
+      rangeInput.value = String(Math.min(30, million));
+
+      presetBtns.forEach((btn) => {
+        btn.classList.toggle('is-active', parseFloat(btn.getAttribute('data-budget') || '0') === million);
+      });
+
+      const fixedMillion = (fixedVnd / 1_000_000).toFixed(2).replace(/\.00$/, '').replace('.', ',');
+      if (fixedVnd < 5_000_000) {
+        adviceEl.innerHTML = `Với mức trần cố định <strong>${formatVnd(fixedVnd)}/tháng</strong>, gia đình ưu tiên <strong>thuê điều dưỡng đỡ đần việc nhỏ tại nhà 2–3h/ngày</strong> (4–6 triệu) hoặc tìm hiểu <strong>cơ sở công lập</strong> (~3 triệu/tháng).`;
+      } else if (fixedVnd <= 8_500_000) {
+        adviceEl.innerHTML = `Với mức trần cố định <strong>${formatVnd(fixedVnd)}/tháng</strong> (${fixedMillion} triệu), gia đình phù hợp chọn <strong>thuê điều dưỡng tại nhà theo giờ</strong> (4–7 triệu), <strong>gửi chăm sóc ban ngày</strong> (5–5,5 triệu) hoặc <strong>phòng tập thể bình dân</strong> (6–8,5 triệu).`;
+      } else {
+        adviceEl.innerHTML = `Với mức trần cố định <strong>${formatVnd(fixedVnd)}/tháng</strong>, gia đình có thể cân nhắc <strong>phòng đôi / nội trú trung cấp</strong> (10–15 triệu) hoặc <strong>giúp việc chăm sóc toàn thời gian tại nhà</strong> (8–15 triệu) mà vẫn giữ được quỹ dự phòng.`;
+      }
+
+      if (shouldTrack) trackUsage(million);
+    }
+
+    numInput.addEventListener('input', (e) => updateCalculation(e.target.value, true));
+    rangeInput.addEventListener('input', (e) => updateCalculation(e.target.value, true));
+    presetBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        updateCalculation(btn.getAttribute('data-budget'), true);
+      });
+    });
+    checkboxes.forEach((cb) => {
+      cb.addEventListener('change', () => trackUsage(parseFloat(numInput.value) || 10));
+    });
+
+    updateCalculation(numInput.value, false);
+  });
+</script>

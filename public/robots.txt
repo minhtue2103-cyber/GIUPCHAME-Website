@@ -3,5 +3,5 @@ User-agent: *
 Allow: /
 
 # Sitemap Index / XML
-Sitemap: https://giupchame.info.vn/sitemap.xml
+Sitemap: https://giupchame.info.vn/sitemap-index.xml
 

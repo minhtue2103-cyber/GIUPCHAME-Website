@@ -13,6 +13,7 @@ interface Props {
   title: string;
   description?: string;
   faqSchema?: Record<string, any> | null;
+  videoSchema?: Record<string, any> | null;
   ogType?: string;
   ogImage?: string;
   pubDate?: Date;
@@ -24,6 +25,7 @@ const {
   title,
   description = 'Kiến thức tâm lý & y khoa dễ hiểu từ Nhà tâm lý trị liệu Henry Tâm (ông chú ADHD), bài toán tài chính chăm sóc tại nhà từ Ông Minh và công cụ đồng hành giúp bạn chăm sóc cha mẹ mà không kiệt sức.',
   faqSchema = null,
+  videoSchema = null,
   ogType = 'website',
   ogImage = MEDIA_ASSETS.defaultFeaturePhoto,
   pubDate,
@@ -141,12 +143,14 @@ const breadcrumbSchema =
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
 
-    <!-- GA code -->
+    <!-- GA4 & GTM Analytics -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-DZZ39YN4S0"></script>
     <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-W3H2MHST"></script>
-    <script>
+    <script is:inline>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
       gtag('js', new Date());
+      gtag('config', 'G-DZZ39YN4S0');
     </script>
 
     <!-- Structured Data JSON-LD (GEO / SEO) -->
@@ -159,6 +163,9 @@ const breadcrumbSchema =
     )}
     {faqSchema && (
       <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
+    )}
+    {videoSchema && (
+      <script type="application/ld+json" set:html={JSON.stringify(videoSchema)} />
     )}
   </head>
   <body>
@@ -501,6 +508,36 @@ const breadcrumbSchema =
           if (e.key === 'Escape') {
             setMenuOpen(false);
           }
+        });
+
+        // GA4 Behavior Events: scroll_75_percent & click_related_article
+        let scroll75Fired = false;
+        window.addEventListener(
+          'scroll',
+          () => {
+            if (scroll75Fired) return;
+            const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+            if (docHeight > 0 && window.scrollY / docHeight >= 0.75) {
+              scroll75Fired = true;
+              if (typeof window.gtag === 'function') {
+                window.gtag('event', 'scroll_75_percent', {
+                  page_path: window.location.pathname,
+                });
+              }
+            }
+          },
+          { passive: true }
+        );
+
+        document.querySelectorAll('.related-articles-section a').forEach((link) => {
+          link.addEventListener('click', () => {
+            if (typeof window.gtag === 'function') {
+              window.gtag('event', 'click_related_article', {
+                source_path: window.location.pathname,
+                target_url: link.getAttribute('href') || '',
+              });
+            }
+          });
         });
       });
     </script>

@@ -6,19 +6,33 @@ import FeaturePhoto from '../../components/FeaturePhoto.astro';
 import FaqAccordion from '../../components/FaqAccordion.astro';
 import SourcesList from '../../components/SourcesList.astro';
 import ArticleCard from '../../components/ArticleCard.astro';
+import YouTubeEmbed from '../../components/YouTubeEmbed.astro';
+import Budget7525Calculator from '../../components/Budget7525Calculator.astro';
 import { getArticleFeaturePhoto } from '../../utils/media';
 import { getQuadrantConfig } from '../../utils/taxonomy';
 import { getCollection, type CollectionEntry } from 'astro:content';
 
+const PILLAR_SLUGS = [
+  'duong-lao-duoi-10-trieu-thang-lua-chon-thuc-te',
+  'kiet-suc-kep-cham-cha-me-mat-ngu',
+  'trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than',
+];
+
 export async function getStaticPaths() {
   const posts = await getCollection('blog');
-  return posts.map((post) => ({
-    params: { slug: post.slug },
-    props: {
-      post,
-      relatedPosts: posts.filter((p) => p.slug !== post.slug).slice(0, 3),
-    },
-  }));
+  return posts.map((post) => {
+    const others = posts.filter((p) => p.slug !== post.slug);
+    const pillarPeers = others.filter((p) => PILLAR_SLUGS.includes(p.slug));
+    const nonPillars = others.filter((p) => !PILLAR_SLUGS.includes(p.slug));
+    const relatedPosts = [...pillarPeers, ...nonPillars].slice(0, 3);
+    return {
+      params: { slug: post.slug },
+      props: {
+        post,
+        relatedPosts,
+      },
+    };
+  });
 }
 
 interface Props {
@@ -43,6 +57,27 @@ function formatDate(date: Date) {
 
 const faqEntities = post.data.faqSchema?.mainEntity || [];
 const displayDate = post.data.updatedDate || post.data.pubDate;
+const isCamp02 = post.slug === 'duong-lao-duoi-10-trieu-thang-lua-chon-thuc-te';
+const camp02VideoSchema = isCamp02
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'VideoObject',
+      name: post.data.title,
+      description: post.data.description,
+      thumbnailUrl: ['https://i.ytimg.com/vi/v6HNVy0s_Q4/hqdefault.jpg'],
+      uploadDate: new Date(post.data.pubDate).toISOString(),
+      contentUrl: 'https://youtu.be/v6HNVy0s_Q4',
+      embedUrl: 'https://www.youtube-nocookie.com/embed/v6HNVy0s_Q4',
+      hasPart: [
+        { '@type': 'Clip', name: 'Mở đầu: Áp lực chi phí dưỡng lão dưới 10 triệu/tháng', startOffset: 0, url: 'https://youtu.be/v6HNVy0s_Q4?t=0' },
+        { '@type': 'Clip', name: 'Ma trận chi phí thị trường & phụ phí ẩn', startOffset: 90, url: 'https://youtu.be/v6HNVy0s_Q4?t=90' },
+        { '@type': 'Clip', name: 'So sánh phòng tập thể tư nhân & cơ sở công lập', startOffset: 152, url: 'https://youtu.be/v6HNVy0s_Q4?t=152' },
+        { '@type': 'Clip', name: 'Giải pháp chăm sóc cha mẹ tại nhà & bán trú ban ngày', startOffset: 205, url: 'https://youtu.be/v6HNVy0s_Q4?t=205' },
+        { '@type': 'Clip', name: 'Áp dụng Quy tắc ngân sách 75/25', startOffset: 245, url: 'https://youtu.be/v6HNVy0s_Q4?t=245' },
+        { '@type': 'Clip', name: 'Khung ra quyết định 4 bước cùng gia đình', startOffset: 311, url: 'https://youtu.be/v6HNVy0s_Q4?t=311' },
+      ],
+    }
+  : null;
 const TECH_TAGS = new Set([
   'content',
   'UmbrexMatrix',
@@ -87,6 +122,7 @@ const breadcrumbs = [
   title={post.data.title}
   description={post.data.description}
   faqSchema={post.data.faqSchema}
+  videoSchema={camp02VideoSchema}
   ogType="article"
   ogImage={featurePhotoUrl}
   pubDate={post.data.pubDate}
@@ -189,10 +225,22 @@ const breadcrumbs = [
       )}
 
       <div class="article-main-col">
+        {isCamp02 && (
+          <div id="camp02-video-slot">
+            <YouTubeEmbed
+              videoId="v6HNVy0s_Q4"
+              title="Dưỡng lão dưới 10 triệu/tháng: 3 lựa chọn thực tế & Bài toán dòng tiền"
+              caption="Video phân tích chi tiết từ Giúp Cha Mẹ (6 mốc nội dung từ 00:00 đến 05:11)."
+            />
+          </div>
+        )}
+
         <!-- Markdown Content Body -->
         <div class="prose post-body" id="article-prose-body">
           <Content />
         </div>
+
+        {isCamp02 && <Budget7525Calculator defaultBudgetMillion={10} />}
 
         <!-- Contextual Call To Action Box -->
         <div id="cam-nang-vi-mo" class="contextual-cta-box">
@@ -228,7 +276,7 @@ const breadcrumbs = [
           <span class="section-eyebrow">
             <i class="bi bi-bookmarks-fill" aria-hidden="true"></i> Đọc tiếp chủ đề liên quan
           </span>
-          <h2 class="section-title">Bài viết cùng chủ đề dành cho bạn</h2>
+          <h2 class="section-title">Đọc tiếp cùng chủ đề</h2>
         </div>
         <a href="/blog" class="btn btn--outline btn--sm">
           <span>Xem toàn bộ Blog</span>
@@ -286,6 +334,16 @@ const breadcrumbs = [
           h2.style.display = 'none';
         }
       });
+      // 3. Đặt video phân tích ngay sau đoạn mở bài đầu tiên của CAMP_02
+      const videoSlot = document.getElementById('camp02-video-slot');
+      if (videoSlot) {
+        const firstH2 = prose.querySelector('h2');
+        const firstPara = firstH2 ? firstH2.nextElementSibling : null;
+        const afterBluf = firstPara && firstPara.nextElementSibling ? firstPara.nextElementSibling : firstPara;
+        if (afterBluf && afterBluf.parentNode) {
+          afterBluf.parentNode.insertBefore(videoSlot, afterBluf.nextSibling);
+        }
+      }
     });
   </script>
 </Layout>

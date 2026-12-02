@@ -1,0 +1,165 @@
+---
+interface Props {
+  videoId: string;
+  title: string;
+  caption?: string;
+}
+
+const { videoId, title, caption } = Astro.props;
+const posterUrl = `https://i.ytimg.com/vi/${videoId}/hqdefault.jpg`;
+---
+
+<figure class="yt-lite-wrap" data-yt-embed data-video-id={videoId} data-video-title={title}>
+  <div class="yt-lite" role="region" aria-label={`Video: ${title}`}>
+    <img
+      src={posterUrl}
+      alt={title}
+      class="yt-lite__poster"
+      loading="lazy"
+      width="800"
+      height="450"
+    />
+    <button
+      type="button"
+      class="yt-lite__play-btn"
+      aria-label={`Phát video: ${title}`}
+    >
+      <span class="yt-lite__play-circle" aria-hidden="true">
+        <i class="bi bi-play-fill"></i>
+      </span>
+      <span class="yt-lite__play-label">Xem video phân tích</span>
+    </button>
+  </div>
+  {caption && <figcaption class="yt-lite__caption">{caption}</figcaption>}
+</figure>
+
+<style>
+  .yt-lite-wrap {
+    margin: 1.75rem 0;
+  }
+
+  .yt-lite {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--radius-xl, 12px);
+    overflow: hidden;
+    background-color: #161b18;
+    box-shadow: var(--shadow-md);
+    cursor: pointer;
+  }
+
+  .yt-lite__poster {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    transition: transform 0.35s ease, filter 0.35s ease;
+    filter: brightness(0.86);
+  }
+
+  .yt-lite:hover .yt-lite__poster {
+    transform: scale(1.02);
+    filter: brightness(0.75);
+  }
+
+  .yt-lite__play-btn {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    background: linear-gradient(180deg, rgba(0, 0, 0, 0.08) 0%, rgba(0, 0, 0, 0.45) 100%);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0.75rem;
+    cursor: pointer;
+    color: #ffffff;
+    font-family: var(--font-body);
+  }
+
+  .yt-lite__play-circle {
+    width: 68px;
+    height: 68px;
+    border-radius: 9999px;
+    background-color: var(--secondary, #ff9046);
+    color: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 2rem;
+    padding-left: 4px;
+    box-shadow: 0 10px 25px rgba(230, 120, 46, 0.45);
+    transition: transform 0.2s ease, background-color 0.2s ease;
+  }
+
+  .yt-lite:hover .yt-lite__play-circle {
+    transform: scale(1.08);
+    background-color: var(--secondary-hover, #e6782e);
+  }
+
+  .yt-lite__play-label {
+    background: rgba(22, 27, 24, 0.78);
+    padding: 0.35rem 0.9rem;
+    border-radius: 9999px;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.01em;
+  }
+
+  .yt-lite__caption {
+    margin-top: 0.65rem;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .yt-lite :global(iframe) {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+</style>
+
+<script is:inline>
+  document.addEventListener('DOMContentLoaded', () => {
+    const embeds = document.querySelectorAll('[data-yt-embed]');
+    embeds.forEach((wrap) => {
+      const box = wrap.querySelector('.yt-lite');
+      const btn = wrap.querySelector('.yt-lite__play-btn');
+      if (!box || !btn) return;
+
+      const activate = () => {
+        if (box.dataset.loaded === 'true') return;
+        box.dataset.loaded = 'true';
+
+        const videoId = wrap.getAttribute('data-video-id') || '';
+        const videoTitle = wrap.getAttribute('data-video-title') || '';
+
+        const iframe = document.createElement('iframe');
+        iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0`;
+        iframe.title = videoTitle;
+        iframe.loading = 'lazy';
+        iframe.allow =
+          'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';
+        iframe.allowFullscreen = true;
+
+        box.innerHTML = '';
+        box.appendChild(iframe);
+
+        if (typeof window.gtag === 'function') {
+          window.gtag('event', 'play_embedded_video', {
+            video_id: videoId,
+            video_title: videoTitle,
+          });
+        }
+      };
+
+      btn.addEventListener('click', activate);
+    });
+  });
+</script>
