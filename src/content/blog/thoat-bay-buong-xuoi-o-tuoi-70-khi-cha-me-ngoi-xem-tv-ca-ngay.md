@@ -95,6 +95,6 @@ Tối nay, thay vì nhắc cha mẹ đi ngủ sớm hay nhớ tập thể dục,
 
 ## Tài liệu & Nguồn tham khảo
 
-1. [Creator Brief 18112026_reddit_007: Thoát bẫy buông xuôi ở tuổi 70 (GiupChaMe Social Listener)](https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/)
+1. [Thoát bẫy buông xuôi ở tuổi 70 ](https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/)
 2. [Trao quyền giúp cha mẹ già cảm thấy mình vẫn là chỗ dựa tinh thần](https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/)
 3. [Kiệt sức kép: Chăm cha mẹ mất ngủ & Chia ca trực đêm](https://giupchame.info.vn/blog/kiet-suc-kep-cham-cha-me-mat-ngu/)
