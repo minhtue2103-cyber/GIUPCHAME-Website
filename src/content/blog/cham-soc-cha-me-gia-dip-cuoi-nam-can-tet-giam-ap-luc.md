@@ -55,8 +55,6 @@ Tháng 12 chưa kịp thở vì chạy chỉ tiêu cuối năm, nhiều người
 
 Bước sang nửa cuối tháng 12, nhịp sống của người con tuổi 35–55 gần như bị kéo căng hết cỡ. Ban ngày phải chạy đua hoàn thành chỉ tiêu công việc cuối năm, tối về lại xoay xở đưa đón con nhỏ, canh giờ uống thuốc và theo dõi huyết áp cho cha mẹ già.
 
-[IMG giup-cha-me-11.webp]
-
 Theo thống kê từ Hiệp hội Người cao tuổi Hoa Kỳ (AARP), gần một phần ba người trực tiếp chăm sóc cha mẹ cho biết mùa lễ hội cuối năm là giai đoạn căng thẳng nhất trong năm. Đặc biệt, khoảng 40% người chăm sóc cha mẹ suy giảm trí nhớ dễ rơi vào trạng thái u uất hoặc trầm cảm dịp này vì vừa thiếu ngủ, vừa chạnh lòng khi thấy anh chị em khác chỉ ghé thăm chớp nhoáng rồi rời đi.
 
 **Nhà tâm lý trị liệu Henry Tâm (ông chú ADHD)** chỉ ra rằng gốc rễ của sự kiệt quệ không nằm ở việc bạn thiếu hiếu thảo, mà nằm ở **ảo tưởng chu toàn**. Chúng ta thường tự ép mình phải giữ nguyên mọi mâm cỗ truyền thống, đi đủ mọi cuộc tất niên, trong khi sức khỏe của cha mẹ già và quỹ thời gian của bản thân đã thay đổi rất nhiều so với mười năm trước.
@@ -66,6 +64,8 @@ Nếu bạn đang thấy mình thường xuyên cáu gắt vô cớ hoặc thứ
 ## Bài toán ví tiền cuối năm: Làm sao lo Tết ấm êm mà không thủng quỹ dự phòng của cha mẹ?
 
 > [!SUMMARY] BLUF: > [!SUMMARY] BLUF: Cố vấn Tài chính Ông Minh khuyến nghị giữ cứng 75% ngân sách cho sinh hoạt thiết yếu và quỹ dự phòng y tế của cha mẹ, chỉ dành tối đa 25% khoản dư cho quà cáp và cỗ bàn cuối năm.
+
+<img src="/media/giup-cha-me-11.webp" alt="giupchame.info.vn là nền tảng tìm người giúp việc cho người già" loading="lazy" decoding="async" class="giupchame-inline-img" />
 
 Bên cạnh nỗi mệt mỏi tinh thần, áp lực tiền bạc dịp cuối năm là đòn giáng nặng nề nhất vào người con đang gánh hai đầu trách nhiệm. Tiền thưởng cuối năm chưa kịp về tay đã phải chia nhỏ cho tiền tất niên, quà biếu hai bên nội ngoại, lì xì, sửa sang nhà cửa và chi phí thuốc men dự phòng khi thời tiết chuyển lạnh.
 

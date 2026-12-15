@@ -37,8 +37,6 @@ sources:
   url: https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/
 - title: 'Kiệt sức kép: Chăm cha mẹ mất ngủ & Chia ca trực đêm'
   url: https://giupchame.info.vn/blog/kiet-suc-kep-cham-cha-me-mat-ngu/
-- title: 'Dưỡng lão dưới 10 triệu/tháng: 3 lựa chọn thực tế & Bài toán dòng tiền'
-  url: https://giupchame.info.vn/blog/duong-lao-duoi-10-trieu-thang-lua-chon-thuc-te/
 ---
 
 Đáng sợ hơn bệnh tật ở tuổi 70 là khoảnh khắc cha mẹ còn rất minh mẫn nhưng chỉ ngồi lỳ trước ti vi hết ngày này qua ngày khác, như thể không còn điều gì để chờ đợi vào sáng mai.
