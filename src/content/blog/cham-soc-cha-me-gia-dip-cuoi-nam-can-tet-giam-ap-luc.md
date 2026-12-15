@@ -1,5 +1,5 @@
 ---
-title: 'Chăm sóc cha mẹ già dịp cuối năm – cận Tết: Cách người con tuổi 35–55 giảm áp lực tinh thần và ví tiền'
+title: 'Chăm sóc cha mẹ già dịp cuối năm – cận Tết: Cách người con tuổi 35–55 giảm áp lực tinh thần'
 description: Cận Tết kiệt sức vì vừa chăm cha mẹ già vừa lo ví tiền? Nhà tâm lý trị liệu Henry Tâm (ông chú ADHD) và Cố vấn Tài chính Ông Minh gợi ý cách giảm tải tinh thần và chi tiêu cuối năm cho tuổi 35–55.
 slug: cham-soc-cha-me-gia-dip-cuoi-nam-can-tet-giam-ap-luc
 pubDate: '2026-12-15'
@@ -11,8 +11,8 @@ tags:
 - cham-soc-cha-me-cuoi-nam
 - content
 - kiet-suc-kep
-featurePhoto: /media/giup-cha-me-11.webp
-featureCaption: 'Ảnh minh họa: Chăm sóc cha mẹ già dịp cuối năm – cận Tết: Cách người con tuổi 35–55 giảm áp lực tinh thần và ví tiền — Giúp Cha Mẹ.'
+featurePhoto: /media/feature-giupchame-tet-cham-soc-cha-me.webp
+featureCaption: 'Ảnh minh họa: Chăm sóc cha mẹ già dịp cuối năm – cận Tết: Cách người con tuổi 35–55 giảm áp lực tinh thần — Giúp Cha Mẹ.'
 faqSchema:
   '@context': https://schema.org
   '@type': FAQPage
@@ -47,13 +47,15 @@ sources:
 
 Tháng 12 chưa kịp thở vì chạy chỉ tiêu cuối năm, nhiều người con tuổi 35–55 đã thấy ví tiền cạn dần và lồng ngực nghẹn lại trước danh sách dài dằng dặc những việc chăm cha mẹ già dịp cận Tết.
 
-> [!SUMMARY] BLUF: Giữ bình an dịp cuối tháng 12 – cận Tết không nằm ở việc gồng mình làm một người con hoàn hảo. Người tuổi 35–55 cần khóa trần chi tiêu lễ Tết theo nguyên tắc 75/25, tối giản nghi lễ tốn kém và chia sẻ lịch chăm cha mẹ với anh chị em hoặc người phụ đỡ đần tại nhà.
+> [!SUMMARY] BLUF: > [!SUMMARY] BLUF: Giữ bình an dịp cuối tháng 12 – cận Tết không nằm ở việc gồng mình làm một người con hoàn hảo. Người tuổi 35–55 cần khóa trần chi tiêu lễ Tết theo nguyên tắc 75/25, tối giản nghi lễ tốn kém và chia sẻ lịch chăm cha mẹ với anh chị em hoặc người phụ đỡ đần tại nhà.
 
 ## Vì sao cuối tháng 12 – cận Tết là đỉnh điểm kiệt sức kép của người con tuổi 35–55?
 
-> [!SUMMARY] BLUF: Cuối năm là lúc lịch uống thuốc, tái khám của cha mẹ vẫn giữ nguyên trong khi áp lực công việc, cỗ bàn và đối nội đối ngoại tăng gấp đôi, khiến gần một phần ba người chăm sóc rơi vào trạng thái quá tải.
+> [!SUMMARY] BLUF: > [!SUMMARY] BLUF: Cuối năm là lúc lịch uống thuốc, tái khám của cha mẹ vẫn giữ nguyên trong khi áp lực công việc, cỗ bàn và đối nội đối ngoại tăng gấp đôi, khiến gần một phần ba người chăm sóc rơi vào trạng thái quá tải.
 
 Bước sang nửa cuối tháng 12, nhịp sống của người con tuổi 35–55 gần như bị kéo căng hết cỡ. Ban ngày phải chạy đua hoàn thành chỉ tiêu công việc cuối năm, tối về lại xoay xở đưa đón con nhỏ, canh giờ uống thuốc và theo dõi huyết áp cho cha mẹ già.
+
+[IMG giup-cha-me-11.webp]
 
 Theo thống kê từ Hiệp hội Người cao tuổi Hoa Kỳ (AARP), gần một phần ba người trực tiếp chăm sóc cha mẹ cho biết mùa lễ hội cuối năm là giai đoạn căng thẳng nhất trong năm. Đặc biệt, khoảng 40% người chăm sóc cha mẹ suy giảm trí nhớ dễ rơi vào trạng thái u uất hoặc trầm cảm dịp này vì vừa thiếu ngủ, vừa chạnh lòng khi thấy anh chị em khác chỉ ghé thăm chớp nhoáng rồi rời đi.
 
@@ -63,7 +65,7 @@ Nếu bạn đang thấy mình thường xuyên cáu gắt vô cớ hoặc thứ
 
 ## Bài toán ví tiền cuối năm: Làm sao lo Tết ấm êm mà không thủng quỹ dự phòng của cha mẹ?
 
-> [!SUMMARY] BLUF: Cố vấn Tài chính Ông Minh khuyến nghị giữ cứng 75% ngân sách cho sinh hoạt thiết yếu và quỹ dự phòng y tế của cha mẹ, chỉ dành tối đa 25% khoản dư cho quà cáp và cỗ bàn cuối năm.
+> [!SUMMARY] BLUF: > [!SUMMARY] BLUF: Cố vấn Tài chính Ông Minh khuyến nghị giữ cứng 75% ngân sách cho sinh hoạt thiết yếu và quỹ dự phòng y tế của cha mẹ, chỉ dành tối đa 25% khoản dư cho quà cáp và cỗ bàn cuối năm.
 
 Bên cạnh nỗi mệt mỏi tinh thần, áp lực tiền bạc dịp cuối năm là đòn giáng nặng nề nhất vào người con đang gánh hai đầu trách nhiệm. Tiền thưởng cuối năm chưa kịp về tay đã phải chia nhỏ cho tiền tất niên, quà biếu hai bên nội ngoại, lì xì, sửa sang nhà cửa và chi phí thuốc men dự phòng khi thời tiết chuyển lạnh.
 
@@ -77,7 +79,7 @@ Bên cạnh nỗi mệt mỏi tinh thần, áp lực tiền bạc dịp cuối n
 
 ## Giữ bình an tinh thần: Nghệ thuật nói lời từ chối và chia khung giờ nghỉ ngơi
 
-> [!SUMMARY] BLUF: Chia ngày thành bốn khung giờ rõ ràng, biết từ chối khéo các cuộc gặp xã giao và thuê người phụ đỡ đần vài giờ giúp bạn giữ được sức bền suốt mùa cao điểm cuối năm.
+> [!SUMMARY] BLUF: > [!SUMMARY] BLUF: Chia ngày thành bốn khung giờ rõ ràng, biết từ chối khéo các cuộc gặp xã giao và thuê người phụ đỡ đần vài giờ giúp bạn giữ được sức bền suốt mùa cao điểm cuối năm.
 
 Muốn không gục ngã trước giao thừa, bạn cần bảo vệ lịch nghỉ ngơi của chính mình nghiêm ngặt như bảo vệ lịch tái khám của cha mẹ. **Nhà tâm lý trị liệu Henry Tâm (ông chú ADHD)** gợi ý cách sắp xếp lại nhịp sinh hoạt cuối năm bằng bốn khung giờ cố định trong ngày:
 
@@ -92,7 +94,7 @@ Nếu công việc cuối năm quá bận rộn, việc thuê người phụ ch�
 
 ## Giữ lửa tinh thần cho cha mẹ già khi không khí Tết đang đến gần
 
-> [!SUMMARY] BLUF: Dịp cuối năm, người cao tuổi rất dễ chạnh lòng vì nhớ người bạn đời đã khuất hoặc buồn vì sức yếu; trao cho ông bà một việc nhỏ vừa sức là cách giữ lửa tinh thần tốt nhất.
+> [!SUMMARY] BLUF: > [!SUMMARY] BLUF: Dịp cuối năm, người cao tuổi rất dễ chạnh lòng vì nhớ người bạn đời đã khuất hoặc buồn vì sức yếu; trao cho ông bà một việc nhỏ vừa sức là cách giữ lửa tinh thần tốt nhất.
 
 Một góc khuất ít người để ý: cuối tháng 12 cũng là lúc cha mẹ già dễ rơi vào nỗi buồn man mác nhất. Khi nhìn con cháu tất bật sắm sửa còn bản thân sức yếu, chân chậm, không ít ông bà thấy mình trở nên thừa thãi, hoặc lặng lẽ nhớ về người bạn đời và những cái Tết đã qua.
 
