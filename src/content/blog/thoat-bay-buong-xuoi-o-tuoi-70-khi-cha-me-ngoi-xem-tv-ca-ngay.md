@@ -3,7 +3,7 @@ title: 'Thoát bẫy buông xuôi ở tuổi 70: Khi cha mẹ còn minh mẫn nh
 description: Cha mẹ tuổi 70 còn minh mẫn nhưng chỉ ngồi xem ti vi cả ngày? Nhà tâm lý trị liệu Henry Tâm (ông chú ADHD) giải mã bẫy bất lực tập nhiễm và 4 cách trao vai trò nhỏ an toàn giúp cha mẹ thấy mình vẫn còn giá trị.
 slug: thoat-bay-buong-xuoi-o-tuoi-70-khi-cha-me-ngoi-xem-tv-ca-ngay
 pubDate: '2026-12-11'
-updatedDate: '2026-12-11'
+updatedDate: '2026-12-15'
 quadrant: Educate
 tags:
 - giupchame
@@ -91,10 +91,9 @@ Nếu bạn đang xoay xở bài toán nhân lực và chi phí chăm sóc tại
 
 ## Điểm tựa hành động cho gia đình
 
-Tối nay, thay vì nhắc cha mẹ đi ngủ sớm hay nhớ tập thể dục, bạn hãy thử nhờ ông bà một việc nhỏ đúng sở trường cho bữa cơm ngày mai. Đôi khi chỉ một lời nhờ chân thành lại là chiếc phao giúp cha mẹ bước ra khỏi chiếc ghế bành.
+Tối nay, thay vì nhắc cha mẹ đi ngủ sớm hay nhớ tập thể dục, bạn hãy thử nhờ ông bà một việc nhỏ đúng sở trường cho bữa cơm ngày mai. Nếu cần thêm kịch bản gợi chuyện nhẹ nhàng để cha mẹ tự nguyện mở lòng và phối hợp cùng người hỗ trợ tại nhà, bạn có thể tải miễn phí [Cẩm nang trò chuyện & chăm sóc cha mẹ tại nhà](/cam-nang-cham-soc) do Nhà tâm lý trị liệu Henry Tâm (ông chú ADHD) và Cố vấn Tài chính Ông Minh biên soạn.
 
 ## Tài liệu & Nguồn tham khảo
 
-1. [Thoát bẫy buông xuôi ở tuổi 70 ](https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/)
-2. [Trao quyền giúp cha mẹ già cảm thấy mình vẫn là chỗ dựa tinh thần](https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/)
-3. [Kiệt sức kép: Chăm cha mẹ mất ngủ & Chia ca trực đêm](https://giupchame.info.vn/blog/kiet-suc-kep-cham-cha-me-mat-ngu/)
+1. [Trao quyền giúp cha mẹ già cảm thấy mình vẫn là chỗ dựa tinh thần](https://giupchame.info.vn/blog/trao-quyen-giup-cha-me-gia-la-cho-dua-tinh-than/)
+2. [Kiệt sức kép: Chăm cha mẹ mất ngủ & Chia ca trực đêm](https://giupchame.info.vn/blog/kiet-suc-kep-cham-cha-me-mat-ngu/)
