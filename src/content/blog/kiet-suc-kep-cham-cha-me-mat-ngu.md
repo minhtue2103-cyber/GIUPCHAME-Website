@@ -159,4 +159,3 @@ Thức trắng đêm chăm cha mẹ mất ngủ: Đừng để lòng hiếu th�
 | Mức độ | Loại lỗi | Vị trí | Mô tả | Hướng dẫn sửa | Điều hướng về |
 | :--- | :--- | :--- | :--- | :--- | :--- |
 | **LOW** | TONE_CLICHE | `article_sections[3].body_markdown` | Đoạn văn phân tích chi phí cơ hội rất chặt chẽ, số liệu thực chứng từ Harvard Business Review và bảng giá dịch vụ tại Việt Nam chuẩn xác. | Giữ nguyên cấu trúc lập luận sắc bén này. | `STEP_3_HUMAN_TONE` |
-
